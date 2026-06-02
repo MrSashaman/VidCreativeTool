@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "Wk4sguHeIyw=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\VidCreativeTool\\VidCreativeTool.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Alexsandr Pimonov\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.16\\microsoft.netcore.app.ref.9.0.16.nupkg.sha512",
+    "C:\\Users\\Alexsandr Pimonov\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.16\\microsoft.windowsdesktop.app.ref.9.0.16.nupkg.sha512",
+    "C:\\Users\\Alexsandr Pimonov\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.16\\microsoft.aspnetcore.app.ref.9.0.16.nupkg.sha512",
+    "C:\\Users\\Alexsandr Pimonov\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\9.0.16\\microsoft.netcore.app.host.win-x64.9.0.16.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,14 @@
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.AssemblyInfoInputs.cache
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.AssemblyInfo.cs
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.csproj.CoreCompileInputs.cache
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\bin\Debug\net9.0\VidCreativeTool.exe
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\bin\Debug\net9.0\VidCreativeTool.deps.json
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\bin\Debug\net9.0\VidCreativeTool.runtimeconfig.json
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\bin\Debug\net9.0\VidCreativeTool.dll
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\bin\Debug\net9.0\VidCreativeTool.pdb
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.dll
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\refint\VidCreativeTool.dll
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.pdb
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.genruntimeconfig.cache
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\ref\VidCreativeTool.dll
