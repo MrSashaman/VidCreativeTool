@@ -12,3 +12,7 @@ C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool
 C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.pdb
 C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.genruntimeconfig.cache
 C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\ref\VidCreativeTool.dll
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\bin\Debug\net9.0\Newtonsoft.Json.dll
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.csproj.AssemblyReference.cache
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreativeTool.sourcelink.json
+C:\Users\Alexsandr Pimonov\Desktop\VSTC_Projects\VidCreativeTool\VidCreativeTool\obj\Debug\net9.0\VidCreat.DB5BF05B.Up2Date

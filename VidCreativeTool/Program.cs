@@ -1,30 +1,109 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
-
-
+using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Linq;
 namespace VidCreativeTool
 {
     class Program
     {
+        static string DBFilePath { get; set;}
         static void Main(string[] args)
         {
+            string FileDBName = "/users";
+            string FileDBFolderPath = Path.GetTempPath();
+            DBFilePath = FileDBFolderPath + FileDBName;
+            
             string key = "randomkey";
 
-            ColourWriter.Write("Welcome to {G:VidCreativeTool}, a powerful video editing tool that allows you to change video formats and view your system information. Please enter the key to access the creative tools.\n");
+            ColourWriter.Write("Welcome to {G:VidCreativeTool}\n");
 
-            ColourWriter.Write("{B:Loading} {B:creative} {B:tools...}\n");
-            Console.WriteLine("Enter your key:");
-            string userKey = Console.ReadLine();
+            Console.Write("Enter your name: ");
+            string userName = Console.ReadLine()?.Trim();
 
-            if (userKey == key)
+            if (string.IsNullOrWhiteSpace(userName))
             {
-                Console.WriteLine("Access granted! You can now use the creative tools.");
-                Menu();
+                Console.WriteLine("Invalid name.");
+                return;
+            }
+
+            Console.Write("Enter your key: ");
+            string userKey = Console.ReadLine()?.Trim();
+
+            if (userKey != key)
+            {
+                Console.WriteLine("Access denied.");
+                return;
+            }
+
+            List<User> users = ReadAllFromDB();
+
+            int newId = users.Count == 0
+                ? 1
+                : users.Max(x => x.Id) + 1;
+
+            users.Add(new User(newId, userName));
+
+            SaveToDB(users);
+
+            Console.WriteLine("Account created successfully.");
+            Menu();
+        }
+
+
+        static void SaveToDB(List<User> users)
+        {
+            string serializedUsers = JsonConvert.SerializeObject(users);
+            File.WriteAllText(DBFilePath, serializedUsers);
+
+        }
+
+        static List<User> ReadAllFromDB()
+        {
+            if (!File.Exists(DBFilePath))
+            {
+                return new List<User>();
+            }
+
+            string json = File.ReadAllText(DBFilePath);
+
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                return new List<User>();
+            }
+
+            return JsonConvert.DeserializeObject<List<User>>(json) ?? new List<User>();
+        }
+
+
+
+        static void DeleteUserFromDB()
+        {
+            Console.Write("Enter the ID of the user to delete: ");
+            if (int.TryParse(Console.ReadLine(), out int id))
+            {
+                DeleteFromDB(id);
+                Console.WriteLine("User deleted successfully.");
             }
             else
             {
-                Console.WriteLine("Access denied! Invalid key.");
+                Console.WriteLine("Invalid ID. Please enter a numeric value.");
+            }
+
+            Menu();
+        }
+
+        static void DeleteFromDB(int id)
+        {
+            List<User> users = ReadAllFromDB();
+
+            User user = users.FirstOrDefault(x => x.Id == id);
+
+            if (user != null)
+            {
+                users.Remove(user);
+                SaveToDB(users);
             }
         }
 
@@ -35,7 +114,9 @@ namespace VidCreativeTool
                 Console.WriteLine("1. Change video formats");
                 Console.WriteLine("2. Your System Information");
                 Console.WriteLine("3. Random Person Information");
-                Console.WriteLine("4. Exit");
+                Console.WriteLine("4. All users in DB");
+                Console.WriteLine("5. Delete user from DB");
+                Console.WriteLine("6. Exit");
                 Console.WriteLine("Enter your choice:");
                 string choice = Console.ReadLine();
                 
@@ -51,8 +132,19 @@ namespace VidCreativeTool
                         RandomPersonInformation();
                         return;
                     case "4":
+                        ViewAllUsers();
+                        return;
+                    case "5":
+                        DeleteUserFromDB();
+                        return;
+                    case "6":
                         Console.WriteLine("Exiting...");
                         return;
+                    case "clear":
+                        Console.Clear();
+                        ColourWriter.Write("{R:The} {R:console} {R:has} {R:been} {R:cleared!}\n");
+                        continue;
+                        
                     default:
                         Console.WriteLine("Invalid choice! Please try again.");
                         break;
@@ -77,6 +169,26 @@ namespace VidCreativeTool
             Menu();
         }
 
+
+        static void ViewAllUsers()
+        {
+            List<User> users = ReadAllFromDB();
+
+            if (users.Count == 0)
+            {
+                Console.WriteLine("No users found.");
+            }
+            else
+            {
+                Console.WriteLine("\nUsers in DB:");
+                foreach (var user in users)
+                {
+                    Console.WriteLine($"ID: {user.Id}, Name: {user.Name}");
+                }
+            }
+
+            Menu();
+        }
         static void SystemInformation()
         {
             Console.WriteLine("\nSystem Information:");
@@ -185,6 +297,19 @@ namespace VidCreativeTool
             }
 
             Menu();
+        }
+    }
+
+    class User
+    {
+        public string Name { get; private set; }
+        public int Id { get; internal set; }
+
+        public User(int id, string name)
+        {
+            Name = name;
+            Id = id;
+
         }
     }
 
