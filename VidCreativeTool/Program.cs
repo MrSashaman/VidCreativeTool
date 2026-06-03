@@ -4,6 +4,7 @@ using System.IO;
 using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO.Pipelines;
 namespace VidCreativeTool
 {
     class Program
@@ -15,8 +16,7 @@ namespace VidCreativeTool
             string FileDBFolderPath = Path.GetTempPath();
             DBFilePath = FileDBFolderPath + FileDBName;
             
-            string key = "randomkey";
-
+            
             ColourWriter.Write("Welcome to {G:VidCreativeTool}\n");
 
             Console.Write("Enter your name: ");
@@ -28,14 +28,6 @@ namespace VidCreativeTool
                 return;
             }
 
-            Console.Write("Enter your key: ");
-            string userKey = Console.ReadLine()?.Trim();
-
-            if (userKey != key)
-            {
-                Console.WriteLine("Access denied.");
-                return;
-            }
 
             List<User> users = ReadAllFromDB();
 
@@ -116,7 +108,8 @@ namespace VidCreativeTool
                 Console.WriteLine("3. Random Person Information");
                 Console.WriteLine("4. All users in DB");
                 Console.WriteLine("5. Delete user from DB");
-                Console.WriteLine("6. Exit");
+                Console.WriteLine("6. Calculator");
+                Console.WriteLine("7. Exit");
                 Console.WriteLine("Enter your choice:");
                 string choice = Console.ReadLine();
                 
@@ -137,7 +130,12 @@ namespace VidCreativeTool
                     case "5":
                         DeleteUserFromDB();
                         return;
+                    
                     case "6":
+                        Console.WriteLine("Calculator");
+                        Calculator();
+                        return;
+                    case "7":
                         Console.WriteLine("Exiting...");
                         return;
                     case "clear":
@@ -154,9 +152,150 @@ namespace VidCreativeTool
 
 
 
+
+
+
+        static void Calculator()
+        {
+            while (true)
+            {
+                Console.WriteLine($"Welcome to Calculator!");
+                Console.WriteLine("What are you want to do?: ");
+                Console.WriteLine("+. Add numbers");
+                Console.WriteLine("-. Subtract numbers");
+                Console.WriteLine("*. Multiply numbers");
+                Console.WriteLine("/. Divide numbers");
+                Console.WriteLine("0. Exit");
+                Console.WriteLine("Enter your choice:");
+                string cchoice = Console.ReadLine();
+
+                switch (cchoice)
+                {
+                    case "+":              
+                        try
+                        {
+                            Console.WriteLine("Enter first value");
+                            int num1 = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("Enter second value");
+                            int num2 = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("To confirm, press any button");
+                            Console.ReadKey();
+                            int resultsum = num1 + num2;
+                            Console.WriteLine("Answer: " + resultsum);
+                        }
+                        catch (FormatException)
+                        {
+                            ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
+                            Console.WriteLine(); 
+                            Calculator();
+                            return;
+                        }
+
+                        Calculator();
+                        return;
+
+                    case "-":
+                        try
+                        {
+                            Console.WriteLine("Enter first value");
+                            int mnum1 = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("Enter second value");
+                            int mnum2 = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("To confirm, press any button");
+                            Console.ReadKey();
+                            int resultmin = mnum1 - mnum2;
+                            
+                            Console.WriteLine("Answer: " + resultmin); 
+                        }
+                        catch (FormatException)
+                        {
+                            ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
+                            Console.WriteLine(); 
+                            Calculator();
+                            return;
+                        }
+
+                        Calculator();                    
+                        return;
+
+                    case "*":
+                        try
+                        {
+
+                            Console.WriteLine("Enter first value");
+                            int unum1 = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("Enter second value");
+                            int unum2 = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("To confirm, press any button");
+                            Console.ReadKey();
+                            int resultum = unum1 * unum2;
+                            
+                            Console.WriteLine("Answer: " + resultum);
+
+                        }
+                        catch (FormatException)
+                        {
+                            ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
+                            Console.WriteLine(); 
+                            Calculator();
+                            return;
+
+                        }
+
+                        Calculator();                    
+                        return;       
+
+                    case "/":
+                        try
+                        {
+                            Console.WriteLine("Enter first value");
+                            int dnum1 = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("Enter second value");
+                            int dnum2 = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine("To confirm, press any button");
+                            Console.ReadKey();
+                            int resultdel = dnum1 / dnum2;
+                            
+                            Console.WriteLine("Answer: " + resultdel);
+
+                        }
+
+                        catch (FormatException)
+                        {
+                            ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
+                            Console.WriteLine(); 
+                            Calculator();
+                            return;
+
+                        }
+                        catch (DivideByZeroException)
+                        {
+                            ColourWriter.Write("{R:NO} {R:ZERO!}");
+                            Console.WriteLine(); 
+                            Calculator();
+                            return;
+                        }
+
+                        Calculator();                    
+                        return;       
+
+                    case "0":
+                        Menu();
+                        return;  
+
+                    default:
+                        Console.WriteLine("Invalid choice! Please try again.");
+                        break;  
+                    
+                }
+
+        }
+
+
+        }
         
-       static  List<String> Names = new List<String> { "John Doe", "Jane Smith", "Bob Johnson", "Alice Brown", "Charlie Wilson", "Emily Davis", "Michael Miller", "Sarah Taylor", "David Anderson", "Jessica Thomas"    };
-      static   List<String> Occupations = new List<String> { "Software Developer", "Graphic Designer", "Teacher", "Doctor", "Engineer", "Artist", "Writer", "Musician", "Chef", "Photographer" };
+        static  List<String> Names = new List<String> { "John Doe", "Jane Smith", "Bob Johnson", "Alice Brown", "Charlie Wilson", "Emily Davis", "Michael Miller", "Sarah Taylor", "David Anderson", "Jessica Thomas"    };
+        static   List<String> Occupations = new List<String> { "Software Developer", "Graphic Designer", "Teacher", "Doctor", "Engineer", "Artist", "Writer", "Musician", "Chef", "Photographer" };
         static List<String> Locations = new List<String> { "New York", "Los Angeles", "Chicago", "Houston", "Phoenix", "Philadelphia", "San Antonio", "San Diego", "Dallas", "San Jose" };
         static void RandomPersonInformation()
         {
