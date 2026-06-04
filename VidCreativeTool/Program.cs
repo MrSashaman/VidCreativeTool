@@ -104,10 +104,20 @@ namespace VidCreativeTool
 
             static async Task ShowWeather()
             {
-                string info = await Weather.WeatherInfo();
-
-                Console.WriteLine("\nПогода:");
-                Console.WriteLine(info);
+                try
+                {
+                    Console.Write("Enter city name for weather information: ");
+                    String city = Console.ReadLine()?.Trim(); 
+                    string info = await Weather.WeatherInfo(city);
+                    Console.WriteLine("\nWeather:");
+                    Console.WriteLine(info);
+                    Menu();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error occurred: {ex.Message}");
+                    Menu();
+                }
             }
             
 

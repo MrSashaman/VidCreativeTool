@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\VidCreativeTool\\VidCreativeTool.csproj": {}
+    "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\vidcreativetool\\VidCreativeTool.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\VidCreativeTool\\VidCreativeTool.csproj": {
+    "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\vidcreativetool\\VidCreativeTool.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\VidCreativeTool\\VidCreativeTool.csproj",
+        "projectUniqueName": "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\vidcreativetool\\VidCreativeTool.csproj",
         "projectName": "VidCreativeTool",
-        "projectPath": "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\VidCreativeTool\\VidCreativeTool.csproj",
+        "projectPath": "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\vidcreativetool\\VidCreativeTool.csproj",
         "packagesPath": "C:\\Users\\Alexsandr Pimonov\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\VidCreativeTool\\obj\\",
+        "outputPath": "C:\\Users\\Alexsandr Pimonov\\Desktop\\VSTC_Projects\\VidCreativeTool\\vidcreativetool\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Alexsandr Pimonov\\AppData\\Roaming\\NuGet\\NuGet.Config",
