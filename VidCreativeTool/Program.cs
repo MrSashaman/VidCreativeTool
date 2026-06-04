@@ -5,6 +5,8 @@ using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO.Pipelines;
+using System.Net.Http;
+
 namespace VidCreativeTool
 {
     class Program
@@ -16,7 +18,7 @@ namespace VidCreativeTool
             string FileDBFolderPath = Path.GetTempPath();
             DBFilePath = FileDBFolderPath + FileDBName;
             
-            
+
             ColourWriter.Write("Welcome to {G:VidCreativeTool}\n");
 
             Console.Write("Enter your name: ");
@@ -99,6 +101,16 @@ namespace VidCreativeTool
             }
         }
 
+
+            static async Task ShowWeather()
+            {
+                string info = await Weather.WeatherInfo();
+
+                Console.WriteLine("\nПогода:");
+                Console.WriteLine(info);
+            }
+            
+
         static void Menu()
         {
             while (true)
@@ -109,7 +121,8 @@ namespace VidCreativeTool
                 Console.WriteLine("4. All users in DB");
                 Console.WriteLine("5. Delete user from DB");
                 Console.WriteLine("6. Calculator");
-                Console.WriteLine("7. Exit");
+                Console.WriteLine("7. Weather Information");
+                Console.WriteLine("8. Exit");
                 Console.WriteLine("Enter your choice:");
                 string choice = Console.ReadLine();
                 
@@ -136,6 +149,9 @@ namespace VidCreativeTool
                         Calculator();
                         return;
                     case "7":
+                        ShowWeather().Wait();
+                        return;
+                    case "8":
                         Console.WriteLine("Exiting...");
                         return;
                     case "clear":

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VidCreativeTool")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b89eec46ed791a93aa5d328fc97e91a9289d59cb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5b937215f5fcbcfca183a290d7a75eea069929f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("VidCreativeTool")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VidCreativeTool")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
