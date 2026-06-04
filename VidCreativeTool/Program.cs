@@ -171,144 +171,80 @@ namespace VidCreativeTool
 
 
 
-        static void Calculator()
+    static void Calculator()
+    {
+        while (true)
         {
-            while (true)
+            Console.WriteLine("Welcome to Calculator!");
+            Console.WriteLine("+. Add numbers");
+            Console.WriteLine("-. Subtract numbers");
+            Console.WriteLine("*. Multiply numbers");
+            Console.WriteLine("/. Divide numbers");
+            Console.WriteLine("0. Exit");
+
+            string choice = Console.ReadLine();
+
+            if (choice == "0")
             {
-                Console.WriteLine($"Welcome to Calculator!");
-                Console.WriteLine("What are you want to do?: ");
-                Console.WriteLine("+. Add numbers");
-                Console.WriteLine("-. Subtract numbers");
-                Console.WriteLine("*. Multiply numbers");
-                Console.WriteLine("/. Divide numbers");
-                Console.WriteLine("0. Exit");
-                Console.WriteLine("Enter your choice:");
-                string cchoice = Console.ReadLine();
+                Menu();
+                return;
+            }
 
-                switch (cchoice)
+            try
+            {
+                Console.Write("Enter first value: ");
+                int num1 = Convert.ToInt32(Console.ReadLine());
+
+                Console.Write("Enter second value: ");
+                int num2 = Convert.ToInt32(Console.ReadLine());
+
+                int result;
+
+                switch (choice)
                 {
-                    case "+":              
-                        try
-                        {
-                            Console.WriteLine("Enter first value");
-                            int num1 = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("Enter second value");
-                            int num2 = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("To confirm, press any button");
-                            Console.ReadKey();
-                            int resultsum = num1 + num2;
-                            Console.WriteLine("Answer: " + resultsum);
-                        }
-                        catch (FormatException)
-                        {
-                            ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
-                            Console.WriteLine(); 
-                            Calculator();
-                            return;
-                        }
-
-                        Calculator();
-                        return;
+                    case "+":
+                        result = num1 + num2;
+                        break;
 
                     case "-":
-                        try
-                        {
-                            Console.WriteLine("Enter first value");
-                            int mnum1 = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("Enter second value");
-                            int mnum2 = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("To confirm, press any button");
-                            Console.ReadKey();
-                            int resultmin = mnum1 - mnum2;
-                            
-                            Console.WriteLine("Answer: " + resultmin); 
-                        }
-                        catch (FormatException)
-                        {
-                            ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
-                            Console.WriteLine(); 
-                            Calculator();
-                            return;
-                        }
-
-                        Calculator();                    
-                        return;
+                        result = num1 - num2;
+                        break;
 
                     case "*":
-                        try
-                        {
-
-                            Console.WriteLine("Enter first value");
-                            int unum1 = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("Enter second value");
-                            int unum2 = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("To confirm, press any button");
-                            Console.ReadKey();
-                            int resultum = unum1 * unum2;
-                            
-                            Console.WriteLine("Answer: " + resultum);
-
-                        }
-                        catch (FormatException)
-                        {
-                            ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
-                            Console.WriteLine(); 
-                            Calculator();
-                            return;
-
-                        }
-
-                        Calculator();                    
-                        return;       
+                        result = num1 * num2;
+                        break;
 
                     case "/":
-                        try
-                        {
-                            Console.WriteLine("Enter first value");
-                            int dnum1 = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("Enter second value");
-                            int dnum2 = Convert.ToInt32(Console.ReadLine());
-                            Console.WriteLine("To confirm, press any button");
-                            Console.ReadKey();
-                            int resultdel = dnum1 / dnum2;
-                            
-                            Console.WriteLine("Answer: " + resultdel);
-
-                        }
-
-                        catch (FormatException)
-                        {
-                            ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
-                            Console.WriteLine(); 
-                            Calculator();
-                            return;
-
-                        }
-                        catch (DivideByZeroException)
-                        {
-                            ColourWriter.Write("{R:NO} {R:ZERO!}");
-                            Console.WriteLine(); 
-                            Calculator();
-                            return;
-                        }
-
-                        Calculator();                    
-                        return;       
-
-                    case "0":
-                        Menu();
-                        return;  
+                        result = num1 / num2;
+                        break;
 
                     default:
-                        Console.WriteLine("Invalid choice! Please try again.");
-                        break;  
-                    
+                        Console.WriteLine("Invalid choice!");
+                        continue;
                 }
 
+                Console.WriteLine($"Answer: {result}");
+                Console.WriteLine("Press any key...");
+                Console.ReadKey();
+                Console.Clear();
+            }
+            catch (FormatException)
+            {
+                ColourWriter.Write("You entered an {R:invalid} {R:format.!}");
+                Console.WriteLine();
+            }
+            catch (DivideByZeroException)
+            {
+                ColourWriter.Write("{R:NO} {R:ZERO!}");
+                Console.WriteLine();
+            }
         }
 
 
-        }
+    }
+
+
+        
         
         static  List<String> Names = new List<String> { "John Doe", "Jane Smith", "Bob Johnson", "Alice Brown", "Charlie Wilson", "Emily Davis", "Michael Miller", "Sarah Taylor", "David Anderson", "Jessica Thomas"    };
         static   List<String> Occupations = new List<String> { "Software Developer", "Graphic Designer", "Teacher", "Doctor", "Engineer", "Artist", "Writer", "Musician", "Chef", "Photographer" };
